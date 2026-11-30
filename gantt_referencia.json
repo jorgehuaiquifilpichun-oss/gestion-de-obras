@@ -1,0 +1,832 @@
+{
+ "proyecto": "Casa Pichiri, Vista Quelhue, Pucón",
+ "fuente": "CARTA GANTT CASA PUCON.pdf, página 1 (celdas verdes detectadas por análisis de imagen; verificar)",
+ "grilla": {
+  "semanas": 17,
+  "dias_por_semana": 5,
+  "columnas": 85,
+  "indice_dia": "0 = lunes de la semana 1"
+ },
+ "duracion_estimada_dias_corridos": 150,
+ "nota": "El PDF indica 150 días corridos; la grilla muestra 17 semanas laborables (lunes a viernes). Diferencia registrada, sin resolver.",
+ "actividades": [
+  {
+   "id": "ACT-001",
+   "orden": 1,
+   "nombre": "Excavaciones Inicial General y Escarpe",
+   "tramos_dias_laborables": [
+    {
+     "desde": 0,
+     "hasta": 0,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-002",
+   "orden": 2,
+   "nombre": "Trazados y Niveles",
+   "tramos_dias_laborables": [
+    {
+     "desde": 1,
+     "hasta": 1,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-003",
+   "orden": 3,
+   "nombre": "Excavaciones para Fundaciones",
+   "tramos_dias_laborables": [
+    {
+     "desde": 0,
+     "hasta": 1,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-004",
+   "orden": 4,
+   "nombre": "Excavaciones para Instalaciones",
+   "tramos_dias_laborables": [
+    {
+     "desde": 0,
+     "hasta": 1,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-005",
+   "orden": 5,
+   "nombre": "Mejoramiento de Suelos",
+   "tramos_dias_laborables": [
+    {
+     "desde": 2,
+     "hasta": 2,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-006",
+   "orden": 6,
+   "nombre": "Emplantillado",
+   "tramos_dias_laborables": [
+    {
+     "desde": 2,
+     "hasta": 2,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-007",
+   "orden": 7,
+   "nombre": "Hormigón G-20 c/20% B.D.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 3,
+     "hasta": 3,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-008",
+   "orden": 8,
+   "nombre": "Hormigón G-20 c/20% B.D.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 3,
+     "hasta": 3,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-009",
+   "orden": 9,
+   "nombre": "Hormigón G-20",
+   "tramos_dias_laborables": [
+    {
+     "desde": 3,
+     "hasta": 3,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-010",
+   "orden": 10,
+   "nombre": "Enfierraduras",
+   "tramos_dias_laborables": [
+    {
+     "desde": 3,
+     "hasta": 4,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-011",
+   "orden": 11,
+   "nombre": "Moldajes (3 usos)",
+   "tramos_dias_laborables": [
+    {
+     "desde": 3,
+     "hasta": 4,
+     "semana_inicio": 1,
+     "semana_fin": 1
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-012",
+   "orden": 12,
+   "nombre": "Rellenos Interiores",
+   "tramos_dias_laborables": [
+    {
+     "desde": 5,
+     "hasta": 7,
+     "semana_inicio": 2,
+     "semana_fin": 2
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-013",
+   "orden": 13,
+   "nombre": "Cama de Ripio",
+   "tramos_dias_laborables": [
+    {
+     "desde": 7,
+     "hasta": 7,
+     "semana_inicio": 2,
+     "semana_fin": 2
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-014",
+   "orden": 14,
+   "nombre": "Impermeabilización c/polietileno 0,2 mm",
+   "tramos_dias_laborables": [
+    {
+     "desde": 7,
+     "hasta": 7,
+     "semana_inicio": 2,
+     "semana_fin": 2
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-015",
+   "orden": 15,
+   "nombre": "Radier",
+   "tramos_dias_laborables": [
+    {
+     "desde": 7,
+     "hasta": 7,
+     "semana_inicio": 2,
+     "semana_fin": 2
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-016",
+   "orden": 16,
+   "nombre": "Estructura Muro Perimetral c/OSB 9,5 mm",
+   "tramos_dias_laborables": [
+    {
+     "desde": 8,
+     "hasta": 17,
+     "semana_inicio": 2,
+     "semana_fin": 4
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-017",
+   "orden": 17,
+   "nombre": "Estructura Tabiquería Interior",
+   "tramos_dias_laborables": [
+    {
+     "desde": 15,
+     "hasta": 19,
+     "semana_inicio": 4,
+     "semana_fin": 4
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-018",
+   "orden": 18,
+   "nombre": "Envigado Pino Oregon.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 20,
+     "hasta": 22,
+     "semana_inicio": 5,
+     "semana_fin": 5
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-019",
+   "orden": 19,
+   "nombre": "Envigado a la vista",
+   "tramos_dias_laborables": [
+    {
+     "desde": 22,
+     "hasta": 26,
+     "semana_inicio": 5,
+     "semana_fin": 6
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-020",
+   "orden": 20,
+   "nombre": "Cielos Falsos",
+   "tramos_dias_laborables": [
+    {
+     "desde": 27,
+     "hasta": 29,
+     "semana_inicio": 6,
+     "semana_fin": 6
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-021",
+   "orden": 21,
+   "nombre": "Placa Zincalum tipo PV4.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 30,
+     "hasta": 33,
+     "semana_inicio": 7,
+     "semana_fin": 7
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-022",
+   "orden": 22,
+   "nombre": "Tapacan",
+   "tramos_dias_laborables": [
+    {
+     "desde": 34,
+     "hasta": 35,
+     "semana_inicio": 7,
+     "semana_fin": 8
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-023",
+   "orden": 23,
+   "nombre": "Canaletas",
+   "tramos_dias_laborables": [
+    {
+     "desde": 36,
+     "hasta": 36,
+     "semana_inicio": 8,
+     "semana_fin": 8
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-024",
+   "orden": 24,
+   "nombre": "Cortagoteras y Forros",
+   "tramos_dias_laborables": [
+    {
+     "desde": 37,
+     "hasta": 37,
+     "semana_inicio": 8,
+     "semana_fin": 8
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-025",
+   "orden": 25,
+   "nombre": "Ductos ventilación alcantarillado",
+   "tramos_dias_laborables": [
+    {
+     "desde": 37,
+     "hasta": 38,
+     "semana_inicio": 8,
+     "semana_fin": 8
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-026",
+   "orden": 26,
+   "nombre": "Sellos",
+   "tramos_dias_laborables": [
+    {
+     "desde": 38,
+     "hasta": 39,
+     "semana_inicio": 8,
+     "semana_fin": 8
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-027",
+   "orden": 27,
+   "nombre": "Revestimiento Alero 1”x4” Pino",
+   "tramos_dias_laborables": [
+    {
+     "desde": 39,
+     "hasta": 40,
+     "semana_inicio": 8,
+     "semana_fin": 9
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-028",
+   "orden": 28,
+   "nombre": "Escalera",
+   "tramos_dias_laborables": [
+    {
+     "desde": 20,
+     "hasta": 26,
+     "semana_inicio": 5,
+     "semana_fin": 6
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-029",
+   "orden": 29,
+   "nombre": "Rollo Lana mineral 50mm y Rollo Poliéster tipo Fisiterm 50mm",
+   "tramos_dias_laborables": [
+    {
+     "desde": 15,
+     "hasta": 19,
+     "semana_inicio": 4,
+     "semana_fin": 4
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-030",
+   "orden": 30,
+   "nombre": "Membrana Hidrofuga tipo Tyvek sobre OSB.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 13,
+     "hasta": 14,
+     "semana_inicio": 3,
+     "semana_fin": 3
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-031",
+   "orden": 31,
+   "nombre": "Rollo Lana mineral 50mm y Rollo Poliester tipo Fisiterm 50mm",
+   "tramos_dias_laborables": [
+    {
+     "desde": 17,
+     "hasta": 19,
+     "semana_inicio": 4,
+     "semana_fin": 4
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-032",
+   "orden": 32,
+   "nombre": "Rollo Lana mineral 50mm y Rollo Poliester tipo Fisiterm 50mm",
+   "tramos_dias_laborables": [
+    {
+     "desde": 29,
+     "hasta": 31,
+     "semana_inicio": 6,
+     "semana_fin": 7
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-033",
+   "orden": 33,
+   "nombre": "Placa Zincalum tipo PV4.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 36,
+     "hasta": 39,
+     "semana_inicio": 8,
+     "semana_fin": 8
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-034",
+   "orden": 34,
+   "nombre": "Cerámicos.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 40,
+     "hasta": 42,
+     "semana_inicio": 9,
+     "semana_fin": 9
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-035",
+   "orden": 35,
+   "nombre": "Revestimiento Fribrocemento 8 mm",
+   "tramos_dias_laborables": [
+    {
+     "desde": 38,
+     "hasta": 39,
+     "semana_inicio": 8,
+     "semana_fin": 8
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-036",
+   "orden": 36,
+   "nombre": "Revestimiento Pino ¾ o 1’’",
+   "tramos_dias_laborables": [
+    {
+     "desde": 40,
+     "hasta": 44,
+     "semana_inicio": 9,
+     "semana_fin": 9
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-037",
+   "orden": 37,
+   "nombre": "Revestimiento Pino ¾ o 1’’",
+   "tramos_dias_laborables": [
+    {
+     "desde": 45,
+     "hasta": 47,
+     "semana_inicio": 10,
+     "semana_fin": 10
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-038",
+   "orden": 38,
+   "nombre": "Pino ¾ o 1’’",
+   "tramos_dias_laborables": [
+    {
+     "desde": 48,
+     "hasta": 51,
+     "semana_inicio": 10,
+     "semana_fin": 11
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-039",
+   "orden": 39,
+   "nombre": "Guardapolvo pino",
+   "tramos_dias_laborables": [
+    {
+     "desde": 50,
+     "hasta": 52,
+     "semana_inicio": 11,
+     "semana_fin": 11
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-040",
+   "orden": 40,
+   "nombre": "De madera atablerada c/cerradura scanavini o similar.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 52,
+     "hasta": 54,
+     "semana_inicio": 11,
+     "semana_fin": 11
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-041",
+   "orden": 41,
+   "nombre": "Marcos de Puertas",
+   "tramos_dias_laborables": [
+    {
+     "desde": 52,
+     "hasta": 54,
+     "semana_inicio": 11,
+     "semana_fin": 11
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-042",
+   "orden": 42,
+   "nombre": "Topes de Puerta",
+   "tramos_dias_laborables": [
+    {
+     "desde": 54,
+     "hasta": 54,
+     "semana_inicio": 11,
+     "semana_fin": 11
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-043",
+   "orden": 43,
+   "nombre": "Centros de Ventana",
+   "tramos_dias_laborables": [
+    {
+     "desde": 32,
+     "hasta": 34,
+     "semana_inicio": 7,
+     "semana_fin": 7
+    },
+    {
+     "desde": 40,
+     "hasta": 41,
+     "semana_inicio": 9,
+     "semana_fin": 9
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-044",
+   "orden": 44,
+   "nombre": "Pinturas. Esmalte blanco tipo Albayalde.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 55,
+     "hasta": 59,
+     "semana_inicio": 12,
+     "semana_fin": 12
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-045",
+   "orden": 45,
+   "nombre": "Empastado",
+   "tramos_dias_laborables": [
+    {
+     "desde": 53,
+     "hasta": 56,
+     "semana_inicio": 11,
+     "semana_fin": 12
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-046",
+   "orden": 46,
+   "nombre": "Esmalte al agua",
+   "tramos_dias_laborables": [
+    {
+     "desde": 57,
+     "hasta": 60,
+     "semana_inicio": 12,
+     "semana_fin": 13
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-047",
+   "orden": 47,
+   "nombre": "Artefactos y Accesorios Presupuesto Alternativo",
+   "tramos_dias_laborables": [
+    {
+     "desde": 61,
+     "hasta": 63,
+     "semana_inicio": 13,
+     "semana_fin": 13
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-048",
+   "orden": 48,
+   "nombre": "Calefont de gas Liquado tipo Junkers 16 lts Ionizado.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 64,
+     "hasta": 64,
+     "semana_inicio": 13,
+     "semana_fin": 13
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-049",
+   "orden": 49,
+   "nombre": "Artículos",
+   "tramos_dias_laborables": [
+    {
+     "desde": 64,
+     "hasta": 65,
+     "semana_inicio": 13,
+     "semana_fin": 14
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-050",
+   "orden": 50,
+   "nombre": "Alcantarillado",
+   "tramos_dias_laborables": [
+    {
+     "desde": 63,
+     "hasta": 65,
+     "semana_inicio": 13,
+     "semana_fin": 14
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-051",
+   "orden": 51,
+   "nombre": "Redes",
+   "tramos_dias_laborables": [
+    {
+     "desde": 63,
+     "hasta": 65,
+     "semana_inicio": 13,
+     "semana_fin": 14
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-052",
+   "orden": 52,
+   "nombre": "Cámaras de Inspección",
+   "tramos_dias_laborables": [
+    {
+     "desde": 64,
+     "hasta": 66,
+     "semana_inicio": 13,
+     "semana_fin": 14
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-053",
+   "orden": 53,
+   "nombre": "Agua Potable (fría y caliente)",
+   "tramos_dias_laborables": [
+    {
+     "desde": 18,
+     "hasta": 21,
+     "semana_inicio": 4,
+     "semana_fin": 5
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-054",
+   "orden": 54,
+   "nombre": "Instalación Eléctrica",
+   "tramos_dias_laborables": [
+    {
+     "desde": 18,
+     "hasta": 23,
+     "semana_inicio": 4,
+     "semana_fin": 5
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-055",
+   "orden": 55,
+   "nombre": "Red de Gas Licuado",
+   "tramos_dias_laborables": [],
+   "estado_programacion": "sin celdas verdes en el PDF (pendiente de validación)"
+  },
+  {
+   "id": "ACT-056",
+   "orden": 56,
+   "nombre": "Calefacción",
+   "tramos_dias_laborables": [],
+   "estado_programacion": "sin celdas verdes en el PDF (pendiente de validación)"
+  },
+  {
+   "id": "ACT-057",
+   "orden": 57,
+   "nombre": "Muebles Incorporados, Equipos.",
+   "tramos_dias_laborables": [
+    {
+     "desde": 67,
+     "hasta": 69,
+     "semana_inicio": 14,
+     "semana_fin": 14
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-058",
+   "orden": 58,
+   "nombre": "Traslado Final de Obra",
+   "tramos_dias_laborables": [
+    {
+     "desde": 70,
+     "hasta": 72,
+     "semana_inicio": 15,
+     "semana_fin": 15
+    }
+   ],
+   "estado_programacion": "programada"
+  },
+  {
+   "id": "ACT-059",
+   "orden": 59,
+   "nombre": "Aseo Final y Entrega de Obra",
+   "tramos_dias_laborables": [
+    {
+     "desde": 72,
+     "hasta": 74,
+     "semana_inicio": 15,
+     "semana_fin": 15
+    }
+   ],
+   "estado_programacion": "programada"
+  }
+ ]
+}

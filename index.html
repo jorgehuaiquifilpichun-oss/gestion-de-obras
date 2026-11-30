@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1624">
+<title>Gestión de Obras · Construcciones Jorge Huaiquifil</title>
+<style>
+:root{--bg:#0b1624;--card:#14263a;--card2:#1b3249;--y:#e3b73f;--t:#eaf0f6;--m:#9fb0c3;--ok:#5fb37a;--er:#e0675f;--b:#2a4560}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--y)}
+#app{min-height:100vh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--y);background:#0e1d2f;position:sticky;top:0;z-index:5}
+header .lg{font-weight:700;flex:1;line-height:1.1}header .lg small{display:block;color:var(--m);font-weight:400;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.ib{background:var(--card);border:1px solid var(--b);border-radius:12px;width:42px;height:42px;cursor:pointer;position:relative}
+.dot{position:absolute;top:6px;right:6px;background:var(--er);border-radius:9px;min-width:16px;height:16px;font-size:.65rem;display:none;align-items:center;justify-content:center}
+.menu{position:absolute;right:12px;top:62px;background:var(--card2);border:1px solid var(--b);border-radius:12px;padding:6px;display:none;min-width:200px}
+.menu.on{display:block}.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:8px;cursor:pointer}.menu button:hover{background:var(--card)}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:16px 14px 90px}
+h1{font-size:1.5rem;margin:.2em 0}h1 b,.y{color:var(--y)}h2{font-size:1.1rem;margin:1em 0 .4em}p.m,.m{color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+.tile{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--b);border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative}
+.tile:hover{border-color:var(--y)}.tile .ic{font-size:2rem}.tile b{font-size:.98rem}.tile:after{content:"";width:34px;height:3px;background:var(--y);border-radius:2px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:14px;margin:10px 0}
+.badge{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:20px;border:1px solid var(--y);color:var(--y)}.badge.g{border-color:var(--ok);color:var(--ok)}
+.warn{border-left:4px solid var(--y);background:#2a2a1c;padding:8px 12px;border-radius:8px;font-size:.85rem;color:#f0dfa8}
+label{display:block;margin:10px 0 4px;font-size:.88rem;color:var(--m)}
+input,select,textarea{width:100%;background:#0e1d2f;border:1px solid var(--b);border-radius:10px;padding:11px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--y)}
+.btn{background:var(--y);color:#1a1405;border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+.btn.s{background:var(--card2);color:var(--t);border:1px solid var(--b);width:auto;margin:6px 6px 0 0;padding:8px 12px;font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+nav.bn{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0e1d2f;border-top:2px solid var(--y);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.bn button{flex:1;background:none;border:0;padding:9px 2px;cursor:pointer;font-size:.74rem;color:var(--m)}nav.bn button i{display:block;font-style:normal;font-size:1.3rem}nav.bn button.on{color:var(--y)}
+.hero{min-height:230px;background:linear-gradient(180deg,#0b162466,#0b1624),url(img/portada.jpg) center/cover,linear-gradient(135deg,#1b3249,#0b1624);display:flex;align-items:flex-end;padding:20px 16px}
+.auth{max-width:460px;margin:0 auto;padding:0 16px 30px}
+.roles{display:grid;gap:8px}.roles label{margin:0;padding:12px;border:1px solid var(--b);border-radius:12px;color:var(--t);cursor:pointer;display:flex;gap:10px;align-items:center}.roles input{width:auto}
+.err{color:var(--er);font-size:.9rem;min-height:1.2em;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px 4px;border-bottom:1px solid var(--b);text-align:left}
+.tabs button{background:var(--card);border:1px solid var(--b);border-radius:20px;padding:6px 14px;margin:0 6px 6px 0;cursor:pointer}.tabs button.on{background:var(--y);color:#1a1405;border-color:var(--y)}
+</style></head><body><div id="app"></div>
+<script>
+'use strict';
+/* ===== Datos de definición (prompt maestro) ===== */
+const ROLES={administrador:'Administrador',prevencionista:'Prevencionista de riesgos',trabajador:'Trabajador',cliente:'Cliente'};
+// [nombre, icono, descripción acordada, etapa]
+const MODS={
+proyectos:['Proyectos','🏗️','Obras por ciudad y estado, panel individual, fechas, galería, planos y documentos.',2],
+planificacion:['Planificación y edición','📅','Carta Gantt: importar desde Excel o crear manualmente; dependencias, ruta crítica, línea base, historial.',3],
+seguimiento:['Seguimiento y control','📈','Avance programado vs real, Curva S, registro diario, retrasos, calidad y alertas (a profundizar).',4],
+presupuestos:['Presupuestos','🧮','APU, partidas, leyes sociales, gastos generales, utilidades, IVA y PDF.',6],
+materiales:['Materiales','🧱','Inventario, solicitudes, compras, consumo y traslados por proyecto.',7],
+trabajadores:['Trabajadores','👷','Registro, asignación a obras, asistencia y tareas.',7],
+catalogo:['Catálogo de viviendas','🏠','Modelos, planos, fotos, videos y 3D.',7],
+prevencion:['Prevención de riesgos','🦺','Informes del prevencionista, notificaciones e historial.',5],
+capacitaciones:['Capacitaciones','🎓','Biblioteca, asignación y control de cumplimiento.',7],
+clientes:['Clientes','🤝','Registro, proyectos asociados y permisos de visualización.',7],
+planos:['Planos y documentos','📐','Ciudad → proyecto → documentos; visor de solo lectura de versiones vigentes.',2],
+tareas:['Tareas','✅','Tareas asignadas con COMENZAR, EN DESARROLLO y FINALIZAR.',4],
+inspecciones:['Inspecciones de seguridad','🔍','Informes con fotos, medidas correctivas y recomendaciones.',5],
+observaciones:['Observaciones','📝','Observaciones enviadas por los trabajadores.',5],
+accidentes:['Accidentes e incidentes','⚠️','Informes y historial (no sustituye obligaciones legales).',5],
+docseg:['Documentación de seguridad','📂','Protocolos y procedimientos con control de versiones.',5],
+miproyecto:['Mi proyecto','🏡','Datos autorizados de su obra.',7],
+avance:['Avance de obra','📊','Avance, etapas y Gantt autorizados (solo lectura).',7],
+galeria:['Galería','🖼️','Fotos y videos autorizados.',7],
+contacto:['Contacto','✉️','Correo y WhatsApp.',7]};
+const MENU={
+administrador:['proyectos','planificacion','seguimiento','presupuestos','materiales','trabajadores','catalogo','prevencion','capacitaciones','clientes'],
+trabajador:['trabajadores','capacitaciones','prevencion','materiales','planos','tareas'],
+prevencionista:['proyectos','inspecciones','observaciones','capacitaciones','accidentes','docseg'],
+cliente:['miproyecto','avance','galeria','catalogo','contacto']};
+const PENDIENTES=[
+'Procedimiento definitivo de invitación y habilitación de cuentas.',
+'Funcionamiento interno de Reportes y Configuración.',
+'Divisor 115,4 de la Hoja3 del Excel (no se asume m² ni UF).',
+'Gantt: 150 días corridos vs 17 semanas de la grilla (diferencia sin resolver).',
+'Gantt: «Red de Gas Licuado» y «Calefacción» no tienen celdas verdes en el PDF.',
+'Presupuesto: partidas 0.4.3–0.4.8 y 0.5.x sin precio (se tratarán como pendientes, no cero).',
+'Unidad de «Excavaciones para fundaciones»: ml (APU) vs m³ (presupuesto).',
+'Reglas internas de Seguimiento, Materiales, Catálogo, Prevención y Clientes.'];
+/* ===== Utilidades ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoy=()=>new Date().toISOString().slice(0,10);
+const sumD=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const difD=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const uid=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function hash(p,s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+btoa(s+p)}}
+/* ===== Capa de datos local (adaptador reemplazable por Supabase en Etapa 8) ===== */
+const Store={k:'gdo_v1',load(){try{return JSON.parse(localStorage.getItem(this.k))}catch(e){return null}},
+ save(){try{localStorage.setItem(this.k,JSON.stringify(db))}catch(e){alert('No se pudo guardar en este navegador.')}}};
+let db=Store.load();
+async function seed(){
+ if(db)return;
+ const salt='demo';
+ db={users:[{id:uid('U'),nombre:'Administrador demo',email:'admin@demo.cl',salt,pass:await hash('Demo1234',salt),rolSolicitado:'administrador',rol:'administrador',estado:'habilitado'}],
+ proyectos:[{id:uid('P'),demo:true,nombre:'Casa Pichiri, Vista Quelhue',ciudad:'Pucón',direccion:'Camino Internacional',cliente:'',jefe:'',prevencionista:'',tipo:'Vivienda',m2:'',desc:'Obra de referencia (datos de demostración).',estado:'pendiente',
+ fProgOrig:'2026-12-01',fProgAct:'2026-12-01',fRealIni:'',fEstTer:sumD('2026-12-01',150),fRealTer:'',nTrab:''}]};
+ Store.save();
+}
+const sess=()=>sessionStorage.getItem('gdo_s');
+const me=()=>db&&db.users.find(u=>u.email===sess()&&u.estado==='habilitado');
+/* Autorización centralizada: único punto que luego se replica en RLS */
+const can=(u,mod)=>!!u&&u.rol&&(MENU[u.rol]||[]).includes(mod);
+/* ===== Vistas ===== */
+const ESTADOS={pendiente:'Pendientes',ejecucion:'En ejecución',finalizado:'Finalizados'};
+let tab='ejecucion';
+function shell(u,body){
+ const adm=u.rol==='administrador';
+ const nav=adm?[['home','🏠','Inicio'],['m/proyectos','🏗️','Proyectos'],['alertas','🔔','Alertas'],['reportes','📊','Reportes'],['config','⚙️','Configuración']]
+  :[['home','🏠','Inicio'],['back','↩️','Volver']];
+ const cur=location.hash.slice(2);
+ return `<header><div class="lg">Construcciones Jorge Huaiquifil<small>Gestión de Obras</small></div>
+ <button class="ib" aria-label="Notificaciones" onclick="go('alertas')">🔔<span class="dot">0</span></button>
+ <button class="ib" aria-label="Perfil" onclick="$('.menu').classList.toggle('on')">👤</button>
+ <div class="menu"><button onclick="go('perfil')">Mi perfil</button><button onclick="logout()">Cerrar sesión</button></div></header>
+ <main>${body}</main><nav class="bn">${nav.map(n=>`<button class="${cur===n[0]?'on':''}" onclick="${n[0]==='back'?'history.back()':`go('${n[0]}')`}"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>`}
+const go=r=>{location.hash='#/'+r};
+function vLogin(){return `<div class="hero"><div><h1>Gestión de <b>Obras</b></h1><span class="m">Sistema de Planificación, Seguimiento y Control de Obras</span></div></div>
+<div class="auth"><div class="warn">Modo demostración local: los datos quedan en este navegador y no hay seguridad real de servidor. Cuenta de prueba: admin@demo.cl / Demo1234</div>
+<label>Correo electrónico</label><input id="em" type="email" autocomplete="username">
+<label>Contraseña</label><input id="pw" type="password" autocomplete="current-password">
+<div class="err" id="er"></div><button class="btn" onclick="login()">Iniciar sesión</button>
+<p style="text-align:center" class="m">¿Aún no tienes una cuenta?<br><a href="#/registro"><b>Registrarse</b></a></p></div>`}
+function vRegistro(){return `<div class="hero" style="min-height:120px"><h1>Crear <b>cuenta</b></h1></div><div class="auth">
+<div class="warn">Elegir un perfil solo envía una solicitud: los permisos los habilita un administrador.</div>
+<label>Nombre</label><input id="nm"><label>Correo electrónico</label><input id="em" type="email"><label>Contraseña (mín. 8 caracteres)</label><input id="pw" type="password" autocomplete="new-password">
+<label>Perfil solicitado</label><div class="roles">${Object.entries(ROLES).map(([k,v],i)=>`<label><input type="radio" name="rol" value="${k}" ${i?'':'checked'}>${v}</label>`).join('')}</div>
+<div class="err" id="er"></div><button class="btn" onclick="registrar()">Registrarse</button>
+<p style="text-align:center"><a href="#/">← Volver</a></p></div>`}
+function vHome(u){
+ return `<h1>Bienvenido, <b>${esc(u.nombre)}</b></h1><p class="m">Perfil: ${ROLES[u.rol]}</p>
+ <div class="grid">${MENU[u.rol].map(k=>`<div class="tile" role="button" tabindex="0" onclick="go('m/${k}')"><span class="ic">${MODS[k][1]}</span><b>${MODS[k][0]}</b></div>`).join('')}</div>`}
+function vModulo(u,k){
+ if(!can(u,k))return `<h1>Sin acceso</h1><p class="m">Tu perfil no tiene permiso para este módulo.</p>`;
+ if(k==='proyectos')return vProyectos(u);
+ const m=MODS[k];
+ return `<h1>${m[1]} ${m[0]}</h1><div class="card"><span class="badge">Pendiente de implementar · Etapa ${m[3]}</span><p>${m[2]}</p><p class="m">No hay datos ni funciones simuladas en este módulo: se construirá siguiendo el prompt maestro.</p></div>`}
+function projsVisibles(u){return u.rol==='administrador'?db.proyectos:db.proyectos.filter(p=>u.rol==='prevencionista'&&p.prevencionista===u.email)}
+function vProyectos(u){
+ const adm=u.rol==='administrador',l=projsVisibles(u).filter(p=>p.estado===tab);
+ return `<h1>🏗️ Proyectos</h1>${adm?`<button class="btn" style="margin:0 0 10px" onclick="go('proyectos/nuevo')">+ Nuevo proyecto</button>`:''}
+ <div class="tabs">${Object.entries(ESTADOS).map(([k,v])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';route()">${v} (${projsVisibles(u).filter(p=>p.estado===k).length})</button>`).join('')}</div>
+ ${l.length?l.map(p=>`<div class="card" role="button" onclick="go('proyectos/${p.id}')"><b>${esc(p.nombre)}</b> ${p.demo?'<span class="badge">demo</span>':''}<br><span class="m">${esc(p.ciudad)} · inicio prog. ${p.fProgAct||'—'} · término est. ${p.fEstTer||'—'}</span></div>`).join(''):`<p class="m">No hay proyectos en este estado${adm?'':' asignados a tu cuenta'}.</p>`}`}
+const F=[['nombre','Nombre del proyecto','text',1],['ciudad','Ciudad / localidad','text',1],['direccion','Dirección y ubicación','text'],['cliente','Cliente (correo)','email'],['jefe','Jefe responsable','text'],['prevencionista','Prevencionista asignado (correo)','email'],['tipo','Tipo de construcción','text'],['m2','Superficie (m²)','number'],['nTrab','Trabajadores estimados','number']];
+function vNuevo(u){
+ if(u.rol!=='administrador')return vModulo(u,'proyectos');
+ return `<h1>Nuevo <b>proyecto</b></h1><div class="card"><div class="row2">${F.map(f=>`<div><label>${f[1]}${f[3]?' *':''}</label><input id="f_${f[0]}" type="${f[2]}"></div>`).join('')}
+ <div><label>Fecha programada de inicio</label><input id="f_ini" type="date"></div><div><label>Fecha estimada de término</label><input id="f_ter" type="date"></div></div>
+ <label>Descripción</label><textarea id="f_desc" rows="3"></textarea><p class="m">No se exigen fotos, planos ni documentos aquí; se suben luego en el panel del proyecto.</p><div class="err" id="er"></div>
+ <button class="btn" onclick="crearProy()">Crear proyecto</button></div>`}
+function vProy(u,id){
+ const p=db.proyectos.find(x=>x.id===id);if(!p||!can(u,'proyectos')||!projsVisibles(u).includes(p))return `<h1>Proyecto no disponible</h1>`;
+ const adm=u.rol==='administrador',dur=p.fProgAct&&p.fEstTer?difD(p.fProgAct,p.fEstTer):null;
+ const fr=[['Programada original',p.fProgOrig],['Programada actualizada',p.fProgAct],['Real de inicio',p.fRealIni],['Estimada de término',p.fEstTer],['Real de término',p.fRealTer]];
+ return `<h1>${esc(p.nombre)} ${p.demo?'<span class="badge">demo</span>':''}</h1><span class="badge g">${ESTADOS[p.estado]}</span>
+ <div class="card"><table>${[['Ciudad',p.ciudad],['Dirección',p.direccion],['Cliente',p.cliente],['Jefe responsable',p.jefe],['Prevencionista',p.prevencionista],['Tipo',p.tipo],['Superficie m²',p.m2],['Trabajadores estimados',p.nTrab],['Descripción',p.desc]].map(r=>`<tr><td class="m">${r[0]}</td><td>${esc(r[1])||'—'}</td></tr>`).join('')}</table></div>
+ <h2>Fechas</h2><div class="card"><table>${fr.map(r=>`<tr><td class="m">${r[0]}</td><td>${r[1]||'—'}</td></tr>`).join('')}</table>
+ ${dur!==null?`<p class="m">Duración estimada: ${dur} días corridos.${p.demo?' Referencia del PDF; la grilla muestra 17 semanas (diferencia registrada sin resolver).':''}</p>`:''}
+ <p class="m">Las fechas estimadas se modifican desde Planificación y edición; las fechas reales no se alteran por reprogramaciones.</p>
+ ${adm&&p.estado==='pendiente'?`<button class="btn s" onclick="iniciarObra('${p.id}')">Registrar inicio real de obra</button>`:''}
+ ${adm&&p.estado==='ejecucion'?`<button class="btn s" onclick="finalizarObra('${p.id}')">Registrar término real</button>`:''}</div>
+ <div class="card"><span class="badge">Pendiente</span> Galería, planos y documentos, trabajadores asignados, Gantt, presupuestos y avance: se vinculan en las Etapas 2 a 6.</div>`}
+function vAlertas(){return `<h1>🔔 Alertas</h1><div class="card"><span class="badge">Pendiente de implementar</span><p class="m">Sin notificaciones. Las alertas por retrasos y avisos de prevención se generarán desde Seguimiento (Etapa 4) y Prevención (Etapa 5).</p></div>`}
+function vReportes(){return `<h1>📊 Reportes</h1><div class="card"><span class="badge">Pendiente de definir</span><p class="m">Función complementaria del administrador; su contenido aún no está acordado.</p></div>`}
+function vPerfil(u){return `<h1>Mi perfil</h1><div class="card"><table><tr><td class="m">Nombre</td><td>${esc(u.nombre)}</td></tr><tr><td class="m">Correo</td><td>${esc(u.email)}</td></tr><tr><td class="m">Perfil</td><td>${ROLES[u.rol]}</td></tr></table><p class="m">No puedes modificar tu propio perfil ni tus permisos.</p></div><button class="btn" onclick="logout()">Cerrar sesión</button>`}
+function vConfig(u){
+ if(u.rol!=='administrador')return vModulo(u,'config');
+ const pend=db.users.filter(x=>x.estado==='pendiente');
+ return `<h1>⚙️ Configuración</h1><div class="card"><span class="badge">Pendiente de definir</span><p class="m">Su contenido definitivo aún no está acordado.</p></div>
+ <h2>Habilitación de cuentas <span class="badge">provisional (demo)</span></h2><div class="card">${pend.length?pend.map(x=>`<p><b>${esc(x.nombre)}</b> · ${esc(x.email)}<br><span class="m">Solicita: ${ROLES[x.rolSolicitado]}</span><br>
+ <select id="r_${x.id}">${Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===x.rolSolicitado?'selected':''}>${v}</option>`).join('')}</select>
+ <button class="btn s" onclick="decidir('${x.id}',1)">Habilitar</button><button class="btn s" onclick="decidir('${x.id}',0)">Rechazar</button></p>`).join(''):'<p class="m">Sin solicitudes pendientes.</p>'}</div>
+ <h2>Pendientes de validación</h2><div class="card"><ul>${PENDIENTES.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+/* ===== Acciones ===== */
+async function login(){
+ const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,u=db.users.find(x=>x.email===em);
+ if(!u||u.pass!==await hash(pw,u.salt)){$('#er').textContent='Correo o contraseña incorrectos.';return}
+ if(u.estado!=='habilitado'){$('#er').textContent=u.estado==='pendiente'?'Tu cuenta está pendiente de habilitación por un administrador.':'Tu solicitud fue rechazada.';return}
+ sessionStorage.setItem('gdo_s',u.email);go('home')}
+async function registrar(){
+ const nm=$('#nm').value.trim(),em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,rol=document.querySelector('[name=rol]:checked').value;
+ if(!nm||!/^\S+@\S+\.\S+$/.test(em))return $('#er').textContent='Ingresa nombre y un correo válido.';
+ if(pw.length<8)return $('#er').textContent='La contraseña debe tener al menos 8 caracteres.';
+ if(db.users.some(x=>x.email===em))return $('#er').textContent='Ese correo ya está registrado.';
+ const salt=uid('s');db.users.push({id:uid('U'),nombre:nm,email:em,salt,pass:await hash(pw,salt),rolSolicitado:rol,rol:null,estado:'pendiente'});Store.save();
+ alert('Solicitud enviada. Un administrador debe habilitar tu cuenta.');go('')}
+function logout(){sessionStorage.removeItem('gdo_s');go('')}
+function decidir(id,ok){const x=db.users.find(u=>u.id===id);if(!x)return;
+ if(ok){x.rol=$('#r_'+id).value;x.estado='habilitado'}else x.estado='rechazado';Store.save();route()}
+function crearProy(){
+ const v=k=>$('#f_'+k).value.trim(),ini=v('ini'),ter=v('ter');
+ if(!v('nombre')||!v('ciudad'))return $('#er').textContent='Nombre y ciudad son obligatorios.';
+ if(ini&&ter&&ter<ini)return $('#er').textContent='El término estimado no puede ser anterior al inicio.';
+ const p={id:uid('P'),estado:'pendiente',desc:v('desc'),fProgOrig:ini,fProgAct:ini,fRealIni:'',fEstTer:ter,fRealTer:''};
+ F.forEach(f=>p[f[0]]=v(f[0]));db.proyectos.push(p);Store.save();tab='pendiente';go('proyectos/'+p.id)}
+function iniciarObra(id){const p=db.proyectos.find(x=>x.id===id);if(p&&!p.fRealIni&&confirm('Registrar inicio real hoy. Luego no podrá modificarse.')){p.fRealIni=hoy();p.estado='ejecucion';Store.save();route()}}
+function finalizarObra(id){const p=db.proyectos.find(x=>x.id===id);if(p&&!p.fRealTer&&confirm('Registrar término real hoy.')){p.fRealTer=hoy();p.estado='finalizado';Store.save();route()}}
+/* ===== Router ===== */
+function route(){
+ const p=location.hash.replace(/^#\/?/,''),u=me(),app=$('#app');
+ if(!u){if(sess())sessionStorage.removeItem('gdo_s');
+  app.innerHTML=p==='registro'?vRegistro():vLogin();if(p&&p!=='registro')location.hash='#/';return}
+ if(p===''||p==='registro'){go('home');return}
+ const s=p.split('/');let b;
+ if(p==='home')b=vHome(u);else if(s[0]==='m')b=vModulo(u,s[1]);
+ else if(p==='proyectos/nuevo')b=vNuevo(u);else if(s[0]==='proyectos')b=vProy(u,s[1]);
+ else if(p==='alertas')b=vAlertas();else if(p==='reportes')b=u.rol==='administrador'?vReportes():vModulo(u,'x');
+ else if(p==='config')b=vConfig(u);else if(p==='perfil')b=vPerfil(u);else b=vHome(u);
+ app.innerHTML=shell(u,b);scrollTo(0,0)}
+addEventListener('hashchange',route);
+seed().then(route);
+</script></body></html>
