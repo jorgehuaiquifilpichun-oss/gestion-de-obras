@@ -100,7 +100,21 @@ async function seed(){
  Store.save();
 }
 const sess=()=>sessionStorage.getItem('gdo_s');
-const me=()=>db&&db.users.find(u=>u.email===sess()&&u.estado==='habilitado');
+// Acceso directo temporal: exclusivamente para pruebas locales.
+const DEMO_ACCESO=true;
+const DEMO_EMAILS={administrador:'admin@demo.cl',trabajador:'trabajador@demo.cl',cliente:'cliente@demo.cl',prevencionista:'prevencionista@demo.cl'};
+const me=()=>{
+ const session=sess();
+ if(DEMO_ACCESO&&session&&session.startsWith('demo:')){
+  const rol=session.slice(5);
+  if(Object.hasOwn(DEMO_EMAILS,rol))return {id:'demo-'+rol,nombre:ROLES[rol]+' demo',email:DEMO_EMAILS[rol],rol,estado:'habilitado',demo:true};
+ }
+ return db&&db.users.find(u=>u.email===session&&u.estado==='habilitado');
+};
+function entrarDemo(rol){
+ if(!DEMO_ACCESO||!Object.hasOwn(DEMO_EMAILS,rol))return;
+ sessionStorage.setItem('gdo_s','demo:'+rol);go('home');
+}
 /* Autorización centralizada: único punto que luego se replica en RLS */
 const can=(u,mod)=>!!u&&u.rol&&(MENU[u.rol]||[]).includes(mod);
 /* ===== Vistas ===== */
@@ -117,7 +131,11 @@ function shell(u,body){
  <div class="menu"><button onclick="go('perfil')">Mi perfil</button><button onclick="logout()">Cerrar sesión</button></div></header>
  <main>${body}</main><nav class="bn">${nav.map(n=>`<button class="${cur===n[0]?'on':''}" onclick="${n[0]==='back'?'history.back()':`go('${n[0]}')`}"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>`}
 const go=r=>{location.hash='#/'+r};
-function vLogin(){return `<div class="hero"><div><h1>Gestión de <b>Obras</b></h1><span class="m">Sistema de Planificación, Seguimiento y Control de Obras</span></div></div>
+function vLogin(){
+ if(DEMO_ACCESO)return `<div class="hero"><div><h1>Gestión de <b>Obras</b></h1><span class="m">Sistema de Planificación, Seguimiento y Control de Obras</span></div></div>
+ <div class="auth"><div class="warn">Modo demostración local: acceso sin contraseña. No ingresar datos reales o confidenciales.</div>
+ <h2>Selecciona tu perfil</h2><div class="grid">${[['administrador','🛡️'],['trabajador','👷'],['cliente','🤝'],['prevencionista','🦺']].map(([rol,ic])=>`<button type="button" class="tile" onclick="entrarDemo('${rol}')"><span class="ic">${ic}</span><b>${ROLES[rol]}</b></button>`).join('')}</div></div>`;
+ return `<div class="hero"><div><h1>Gestión de <b>Obras</b></h1><span class="m">Sistema de Planificación, Seguimiento y Control de Obras</span></div></div>
 <div class="auth"><div class="warn">Modo demostración local: los datos quedan en este navegador y no hay seguridad real de servidor. Cuenta de prueba: admin@demo.cl / Demo1234</div>
 <label>Correo electrónico</label><input id="em" type="email" autocomplete="username">
 <label>Contraseña</label><input id="pw" type="password" autocomplete="current-password">
